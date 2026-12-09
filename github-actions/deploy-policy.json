@@ -1,0 +1,91 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListStatePrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::grahamgilbert-terraform",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["env:/", "laasite/terraform_state", "laasite/terraform_state.tflock"]
+        }
+      }
+    },
+    {
+      "Sid": "ManageTerraformState",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::grahamgilbert-terraform/laasite/terraform_state",
+        "arn:aws:s3:::grahamgilbert-terraform/laasite/terraform_state.tflock"
+      ]
+    },
+    {
+      "Sid": "ReleaseTerraformLock",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::grahamgilbert-terraform/laasite/terraform_state.tflock"
+    },
+    {
+      "Sid": "ReadSiteBuckets",
+      "Effect": "Allow",
+      "Action": ["s3:Get*", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::londonappleadmins", "arn:aws:s3:::londonappleadmins-logs"]
+    },
+    {
+      "Sid": "ManageSiteDistribution",
+      "Effect": "Allow",
+      "Action": ["cloudfront:GetDistribution", "cloudfront:GetDistributionConfig", "cloudfront:ListTagsForResource", "cloudfront:UpdateDistribution"],
+      "Resource": "arn:aws:cloudfront::236095642140:distribution/E20C826G2IWW9Q"
+    },
+    {
+      "Sid": "ReadSiteOriginAccessIdentity",
+      "Effect": "Allow",
+      "Action": "cloudfront:GetCloudFrontOriginAccessIdentity",
+      "Resource": "arn:aws:cloudfront::236095642140:origin-access-identity/E1PHNAS5J5P064"
+    },
+    {
+      "Sid": "ReadSiteCertificate",
+      "Effect": "Allow",
+      "Action": ["acm:DescribeCertificate", "acm:ListTagsForCertificate"],
+      "Resource": "arn:aws:acm:us-east-1:236095642140:certificate/a8ea8f77-129d-4a6d-a593-d804ab59f379"
+    },
+    {
+      "Sid": "ReadSiteDNS",
+      "Effect": "Allow",
+      "Action": ["route53:GetHostedZone", "route53:ListResourceRecordSets", "route53:ListTagsForResource"],
+      "Resource": "arn:aws:route53:::hostedzone/Z2ZEX8L5RNEI5N"
+    },
+    {
+      "Sid": "ReadSiteLambda",
+      "Effect": "Allow",
+      "Action": ["lambda:Get*", "lambda:ListTags", "lambda:ListVersionsByFunction"],
+      "Resource": [
+        "arn:aws:lambda:us-east-1:236095642140:function:laa_redirect_lambda",
+        "arn:aws:lambda:us-east-1:236095642140:function:laa_redirect_lambda:*"
+      ]
+    },
+    {
+      "Sid": "ReadSiteIAMUser",
+      "Effect": "Allow",
+      "Action": ["iam:GetUser", "iam:ListUserTags", "iam:ListAttachedUserPolicies"],
+      "Resource": "arn:aws:iam::236095642140:user/laa_s3_deploy"
+    },
+    {
+      "Sid": "ReadSiteIAMRole",
+      "Effect": "Allow",
+      "Action": ["iam:GetRole", "iam:ListRoleTags", "iam:ListAttachedRolePolicies", "iam:ListRolePolicies"],
+      "Resource": "arn:aws:iam::236095642140:role/laa_iam_for_redirect_lambda"
+    },
+    {
+      "Sid": "ReadSiteIAMPolicies",
+      "Effect": "Allow",
+      "Action": ["iam:GetPolicy", "iam:GetPolicyVersion", "iam:ListPolicyTags", "iam:ListPolicyVersions"],
+      "Resource": [
+        "arn:aws:iam::236095642140:policy/laa_deploy_policy",
+        "arn:aws:iam::236095642140:policy/lambda_logging"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 resource "aws_iam_user" "laa_s3_deploy" {
   name = "laa_s3_deploy"
+
+  lifecycle {
+    # The site deployment workflow's access key labels are managed outside Terraform.
+    ignore_changes = [tags]
+  }
 }
 
 data "aws_iam_policy_document" "laa_s3_policy_data" {
@@ -41,10 +46,10 @@ data "aws_iam_policy_document" "laa_s3_policy_data" {
 
 resource "aws_iam_policy" "laa_deploy_policy" {
   name   = "laa_deploy_policy"
-  policy = "${data.aws_iam_policy_document.laa_s3_policy_data.json}"
+  policy = data.aws_iam_policy_document.laa_s3_policy_data.json
 }
 
 resource "aws_iam_user_policy_attachment" "test-attach" {
-  user       = "${aws_iam_user.laa_s3_deploy.name}"
-  policy_arn = "${aws_iam_policy.laa_deploy_policy.arn}"
+  user       = aws_iam_user.laa_s3_deploy.name
+  policy_arn = aws_iam_policy.laa_deploy_policy.arn
 }

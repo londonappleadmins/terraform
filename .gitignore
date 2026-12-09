@@ -1,2 +1,6 @@
 .terraform
 redirect_lambda.zip
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
